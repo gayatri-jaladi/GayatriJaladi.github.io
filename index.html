@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gayatri Jaladi — C/C++ & Embedded Systems Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #f4f1eb;
+    --bg2: #ece8e0;
+    --ink: #1a1916;
+    --ink2: #4a4740;
+    --ink3: #8a8580;
+    --accent: #c84b2f;
+    --mono: 'DM Mono', monospace;
+    --serif: 'Fraunces', serif;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.6;
+    cursor: crosshair;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.6;
+  }
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 3rem;
+    z-index: 100;
+    background: rgba(244,241,235,0.85);
+    backdrop-filter: blur(8px);
+  }
+  .nav-logo { font-family: var(--mono); font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink2); text-decoration: none; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink2); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0 3rem;
+    align-items: center;
+    gap: 4rem;
+  }
+  .hero-left { padding-top: 6rem; }
+  .hero-tag { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; }
+  .hero-tag::before { content: ''; width: 2rem; height: 1px; background: var(--accent); display: block; }
+  h1 { font-family: var(--serif); font-size: clamp(3rem, 6vw, 5.5rem); font-weight: 300; line-height: 1.0; letter-spacing: -0.02em; margin-bottom: 0.25rem; }
+  h1 em { font-style: italic; color: var(--accent); }
+  .hero-subtitle { font-family: var(--serif); font-size: clamp(1rem, 1.8vw, 1.3rem); font-weight: 300; font-style: italic; color: var(--ink2); margin-bottom: 2rem; margin-top: 0.5rem; }
+  .hero-desc { font-size: 13px; color: var(--ink2); max-width: 400px; line-height: 1.9; margin-bottom: 2.5rem; }
+  .hero-cta { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; margin-bottom: 3rem; }
+  .btn-primary { background: var(--ink); color: var(--bg); padding: 0.8rem 2rem; font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; transition: background 0.2s; }
+  .btn-primary:hover { background: var(--accent); }
+  .btn-ghost { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink2); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; transition: color 0.2s; }
+  .btn-ghost:hover { color: var(--accent); }
+  .btn-ghost::after { content: '→'; }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .badge { font-size: 10px; letter-spacing: 0.08em; padding: 0.25rem 0.7rem; background: var(--bg2); color: var(--ink2); border: 1px solid var(--bg2); }
+
+  /* Hero right */
+  .hero-right { display: flex; justify-content: center; align-items: center; padding-top: 5rem; opacity: 0; animation: fadeUp 1s 0.4s forwards; }
+  .circuit-art { width: 100%; max-width: 420px; aspect-ratio: 1; }
+
+  /* Divider */
+  .divider { border: none; border-top: 1px solid var(--bg2); margin: 0 3rem; }
+
+  /* Sections */
+  section { padding: 6rem 3rem; }
+  .section-tag { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.75rem; }
+  .section-tag::before { content: ''; width: 1.5rem; height: 1px; background: var(--accent); display: block; }
+  h2 { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 300; line-height: 1.1; margin-bottom: 3rem; }
+
+  /* Skills */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1px; background: var(--bg2); border: 1px solid var(--bg2); }
+  .skill-cell { background: var(--bg); padding: 1.5rem; transition: background 0.2s; }
+  .skill-cell:hover { background: var(--bg2); }
+  .skill-cat { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; }
+  .skill-list { list-style: none; display: flex; flex-direction: column; gap: 0.3rem; }
+  .skill-list li { font-size: 12px; color: var(--ink2); display: flex; align-items: center; gap: 0.5rem; }
+  .skill-list li::before { content: '▸'; color: var(--accent); font-size: 9px; }
+
+  /* Experience */
+  .exp-list { display: flex; flex-direction: column; gap: 1px; background: var(--bg2); border: 1px solid var(--bg2); }
+  .exp-card { background: var(--bg); padding: 2.5rem; transition: background 0.2s; }
+  .exp-card:hover { background: var(--bg2); }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem; gap: 2rem; flex-wrap: wrap; }
+  .exp-title { font-family: var(--serif); font-size: 1.2rem; font-weight: 300; }
+  .exp-date { font-size: 10px; letter-spacing: 0.1em; color: var(--ink3); white-space: nowrap; }
+  .exp-company { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.25rem; }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .exp-bullets li { font-size: 12px; color: var(--ink2); line-height: 1.7; display: flex; gap: 0.75rem; }
+  .exp-bullets li::before { content: '—'; color: var(--accent); flex-shrink: 0; }
+
+  /* Projects / certs */
+  .cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1px; background: var(--bg2); border: 1px solid var(--bg2); }
+  .cert-card { background: var(--bg); padding: 1.5rem 2rem; transition: background 0.2s; display: flex; align-items: flex-start; gap: 1rem; }
+  .cert-card:hover { background: var(--bg2); }
+  .cert-icon { font-size: 16px; color: var(--accent); flex-shrink: 0; margin-top: 2px; }
+  .cert-name { font-size: 12px; color: var(--ink); line-height: 1.5; }
+  .cert-issuer { font-size: 10px; letter-spacing: 0.08em; color: var(--ink3); margin-top: 0.2rem; }
+
+  /* About */
+  .about-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 5rem; align-items: start; }
+  .about-stats { display: flex; flex-direction: column; gap: 2rem; position: sticky; top: 6rem; }
+  .stat-block { border-left: 2px solid var(--accent); padding-left: 1.25rem; }
+  .stat-num { font-family: var(--serif); font-size: 3rem; font-weight: 300; font-style: italic; line-height: 1; color: var(--ink); }
+  .stat-label { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink3); margin-top: 0.25rem; }
+  .about-text p { font-size: 13px; color: var(--ink2); line-height: 1.9; margin-bottom: 1.5rem; }
+  .about-text p:first-child { font-family: var(--serif); font-size: 1.15rem; font-weight: 300; font-style: italic; color: var(--ink); line-height: 1.6; margin-bottom: 2rem; }
+
+  /* Contact */
+  .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; }
+  .contact-link { display: flex; align-items: center; gap: 1rem; text-decoration: none; color: var(--ink); font-size: 13px; padding: 1rem 1.25rem; border: 1px solid var(--bg2); transition: border-color 0.2s, background 0.2s; }
+  .contact-link:hover { border-color: var(--accent); background: var(--bg2); }
+  .contact-link-icon { font-size: 14px; color: var(--accent); width: 20px; flex-shrink: 0; }
+  .contact-link-label { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink3); margin-top: 2px; }
+  .contact-right { background: var(--bg2); padding: 2.5rem; display: flex; flex-direction: column; gap: 1.25rem; }
+  .form-field { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-field label { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink3); }
+  .form-field input, .form-field textarea { background: var(--bg); border: 1px solid transparent; padding: 0.75rem 1rem; font-family: var(--mono); font-size: 13px; color: var(--ink); outline: none; transition: border-color 0.2s; resize: none; }
+  .form-field input:focus, .form-field textarea:focus { border-color: var(--accent); }
+  .form-field textarea { min-height: 100px; }
+  .form-submit { background: var(--ink); color: var(--bg); border: none; padding: 0.9rem 2rem; font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; cursor: crosshair; transition: background 0.2s; align-self: flex-start; }
+  .form-submit:hover { background: var(--accent); }
+
+  footer { padding: 2rem 3rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--bg2); }
+  footer p { font-size: 11px; color: var(--ink3); letter-spacing: 0.08em; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-left > * { opacity: 0; animation: fadeUp 0.8s forwards; }
+  .hero-tag        { animation-delay: 0.1s; }
+  h1               { animation-delay: 0.2s; }
+  .hero-subtitle   { animation-delay: 0.25s; }
+  .hero-desc       { animation-delay: 0.3s; }
+  .hero-cta        { animation-delay: 0.35s; }
+  .hero-badges     { animation-delay: 0.4s; }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s, transform 0.7s; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1.25rem 1.5rem; }
+    .nav-links { gap: 1.5rem; }
+    .hero { grid-template-columns: 1fr; min-height: auto; padding: 7rem 1.5rem 4rem; gap: 3rem; }
+    .hero-right { padding-top: 0; }
+    section { padding: 4rem 1.5rem; }
+    .divider { margin: 0 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .about-stats { position: static; flex-direction: row; flex-wrap: wrap; }
+    .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .exp-header { flex-direction: column; gap: 0.25rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Gayatri Jaladi</a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certs">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">C/C++ · Embedded · Systems</div>
+    <h1>Gayatri<br>Jaladi<em>.</em></h1>
+    <p class="hero-subtitle">Writing software that speaks to silicon.</p>
+    <p class="hero-desc">
+      C/C++ Software Engineer with 5+ years building system-level and embedded software — 
+      from Linux-based platforms and multi-function printers to NB-IoT/LTE telecom stacks. 
+      M.S. Computer Engineering, University of Bridgeport.
+    </p>
+    <div class="hero-cta">
+      <a href="#experience" class="btn-primary">View experience</a>
+      <a href="mailto:gayatri0362@gmail.com" class="btn-ghost">Get in touch</a>
+    </div>
+    <div class="hero-badges">
+      <span class="badge">C / C++11/14</span>
+      <span class="badge">Linux</span>
+      <span class="badge">GDB</span>
+      <span class="badge">FreeRTOS</span>
+      <span class="badge">NB-IoT / LTE</span>
+      <span class="badge">Multithreading</span>
+      <span class="badge">STL</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <svg class="circuit-art" viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#c9c3bb" opacity="0.4">
+        <circle cx="30" cy="30" r="1.5"/><circle cx="90" cy="30" r="1.5"/><circle cx="150" cy="30" r="1.5"/>
+        <circle cx="210" cy="30" r="1.5"/><circle cx="270" cy="30" r="1.5"/><circle cx="330" cy="30" r="1.5"/>
+        <circle cx="390" cy="30" r="1.5"/><circle cx="30" cy="90" r="1.5"/><circle cx="90" cy="90" r="1.5"/>
+        <circle cx="150" cy="90" r="1.5"/><circle cx="210" cy="90" r="1.5"/><circle cx="270" cy="90" r="1.5"/>
+        <circle cx="330" cy="90" r="1.5"/><circle cx="390" cy="90" r="1.5"/><circle cx="30" cy="150" r="1.5"/>
+        <circle cx="90" cy="150" r="1.5"/><circle cx="150" cy="150" r="1.5"/><circle cx="210" cy="150" r="1.5"/>
+        <circle cx="270" cy="150" r="1.5"/><circle cx="330" cy="150" r="1.5"/><circle cx="390" cy="150" r="1.5"/>
+        <circle cx="30" cy="210" r="1.5"/><circle cx="90" cy="210" r="1.5"/><circle cx="150" cy="210" r="1.5"/>
+        <circle cx="270" cy="210" r="1.5"/><circle cx="330" cy="210" r="1.5"/><circle cx="390" cy="210" r="1.5"/>
+        <circle cx="30" cy="270" r="1.5"/><circle cx="90" cy="270" r="1.5"/><circle cx="150" cy="270" r="1.5"/>
+        <circle cx="210" cy="270" r="1.5"/><circle cx="270" cy="270" r="1.5"/><circle cx="330" cy="270" r="1.5"/>
+        <circle cx="390" cy="270" r="1.5"/><circle cx="30" cy="330" r="1.5"/><circle cx="90" cy="330" r="1.5"/>
+        <circle cx="150" cy="330" r="1.5"/><circle cx="210" cy="330" r="1.5"/><circle cx="270" cy="330" r="1.5"/>
+        <circle cx="330" cy="330" r="1.5"/><circle cx="390" cy="330" r="1.5"/>
+      </g>
+      <g stroke="#b8b0a5" stroke-width="1.5" opacity="0.6">
+        <line x1="30" y1="90" x2="90" y2="90"/><line x1="90" y1="90" x2="90" y2="150"/>
+        <line x1="150" y1="30" x2="150" y2="90"/><line x1="150" y1="90" x2="210" y2="90"/>
+        <line x1="210" y1="90" x2="210" y2="150"/><line x1="90" y1="150" x2="210" y2="150"/>
+        <line x1="270" y1="30" x2="270" y2="90"/><line x1="270" y1="90" x2="330" y2="90"/>
+        <line x1="330" y1="30" x2="330" y2="90"/><line x1="270" y1="150" x2="330" y2="150"/>
+        <line x1="270" y1="90" x2="270" y2="150"/><line x1="330" y1="90" x2="330" y2="150"/>
+        <line x1="30" y1="210" x2="90" y2="210"/><line x1="90" y1="150" x2="90" y2="210"/>
+        <line x1="150" y1="150" x2="150" y2="270"/><line x1="150" y1="210" x2="90" y2="210"/>
+        <line x1="330" y1="150" x2="330" y2="210"/><line x1="330" y1="210" x2="390" y2="210"/>
+        <line x1="390" y1="150" x2="390" y2="210"/><line x1="270" y1="210" x2="330" y2="210"/>
+        <line x1="270" y1="150" x2="270" y2="210"/><line x1="30" y1="270" x2="90" y2="270"/>
+        <line x1="90" y1="210" x2="90" y2="270"/><line x1="210" y1="270" x2="270" y2="270"/>
+        <line x1="270" y1="210" x2="270" y2="330"/><line x1="330" y1="270" x2="390" y2="270"/>
+        <line x1="390" y1="210" x2="390" y2="330"/><line x1="150" y1="330" x2="210" y2="330"/>
+        <line x1="210" y1="270" x2="210" y2="390"/><line x1="90" y1="330" x2="150" y2="330"/>
+        <line x1="90" y1="270" x2="90" y2="390"/>
+      </g>
+      <g stroke="#c84b2f" stroke-width="2" opacity="0.7">
+        <line x1="210" y1="150" x2="270" y2="150"/>
+        <line x1="210" y1="150" x2="210" y2="270"/>
+        <line x1="210" y1="210" x2="270" y2="210"/>
+        <line x1="210" y1="270" x2="150" y2="270"/>
+      </g>
+      <circle cx="210" cy="210" r="5" fill="#c84b2f" opacity="0.8"/>
+      <circle cx="210" cy="210" r="2.5" fill="#f4f1eb"/>
+      <circle cx="270" cy="210" r="4" fill="#c84b2f" opacity="0.6"/>
+      <circle cx="270" cy="210" r="2" fill="#f4f1eb"/>
+      <rect x="168" y="168" width="84" height="84" fill="#e0dbd3" stroke="#b8b0a5" stroke-width="1"/>
+      <rect x="174" y="174" width="72" height="72" fill="#d4cec6" stroke="#a8a09a" stroke-width="0.5"/>
+      <rect x="155" y="178" width="13" height="6" fill="#b8b0a5"/>
+      <rect x="155" y="192" width="13" height="6" fill="#b8b0a5"/>
+      <rect x="155" y="206" width="13" height="6" fill="#b8b0a5"/>
+      <rect x="155" y="220" width="13" height="6" fill="#b8b0a5"/>
+      <rect x="252" y="178" width="13" height="6" fill="#b8b0a5"/>
+      <rect x="252" y="192" width="13" height="6" fill="#b8b0a5"/>
+      <rect x="252" y="206" width="13" height="6" fill="#b8b0a5"/>
+      <rect x="252" y="220" width="13" height="6" fill="#b8b0a5"/>
+      <rect x="178" y="155" width="6" height="13" fill="#b8b0a5"/>
+      <rect x="192" y="155" width="6" height="13" fill="#b8b0a5"/>
+      <rect x="206" y="155" width="6" height="13" fill="#b8b0a5"/>
+      <rect x="220" y="155" width="6" height="13" fill="#b8b0a5"/>
+      <rect x="178" y="252" width="6" height="13" fill="#b8b0a5"/>
+      <rect x="192" y="252" width="6" height="13" fill="#b8b0a5"/>
+      <rect x="206" y="252" width="6" height="13" fill="#b8b0a5"/>
+      <rect x="220" y="252" width="6" height="13" fill="#b8b0a5"/>
+      <circle cx="182" cy="182" r="4" fill="#b8b0a5"/>
+      <text x="210" y="205" text-anchor="middle" font-family="'DM Mono', monospace" font-size="7" fill="#6a6460" letter-spacing="0.05em">C/C++</text>
+      <text x="210" y="216" text-anchor="middle" font-family="'DM Mono', monospace" font-size="6" fill="#8a8580">Linux</text>
+      <text x="210" y="226" text-anchor="middle" font-family="'DM Mono', monospace" font-size="6" fill="#8a8580">NB-IoT</text>
+      <circle cx="330" cy="330" r="7" fill="#c84b2f" opacity="0.9">
+        <animate attributeName="opacity" values="0.9;0.2;0.9" dur="1.8s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="330" cy="330" r="4" fill="#ff7a5a" opacity="0.8">
+        <animate attributeName="opacity" values="0.8;0.1;0.8" dur="1.8s" repeatCount="indefinite"/>
+      </circle>
+    </svg>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-tag">Technical skills</div>
+  <h2 class="reveal">What I <em style="font-style:italic;font-family:var(--serif)">work with</em></h2>
+  <div class="skills-grid reveal">
+    <div class="skill-cell">
+      <div class="skill-cat">Languages</div>
+      <ul class="skill-list">
+        <li>C</li><li>C++11 / C++14</li><li>STL</li><li>Python (scripting)</li>
+      </ul>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-cat">Systems & OS</div>
+      <ul class="skill-list">
+        <li>Linux / Ubuntu</li><li>WSL</li><li>Windows</li><li>Embedded Linux</li>
+      </ul>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-cat">Core C/C++</div>
+      <ul class="skill-list">
+        <li>Multithreading</li><li>Memory Management</li><li>STL Containers</li><li>Performance Optimization</li>
+      </ul>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-cat">Embedded & Telecom</div>
+      <ul class="skill-list">
+        <li>NB-IoT / LTE</li><li>3GPP / UE stack</li><li>Device-level modules</li><li>Real-time validation</li>
+      </ul>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-cat">Tools</div>
+      <ul class="skill-list">
+        <li>GDB / Debuggers</li><li>Visual Studio</li><li>CMake / SVN</li><li>JIRA / Bitbucket</li>
+      </ul>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-cat">Testing</div>
+      <ul class="skill-list">
+        <li>Automation Testing</li><li>Regression Frameworks</li><li>Log Analysis</li><li>Fault Isolation</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-tag">Work history</div>
+  <h2 class="reveal">Experience</h2>
+  <div class="exp-list reveal">
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div class="exp-title">Undergraduate Teaching Assistant</div>
+        <div class="exp-date">Oct 2024 – Dec 2025</div>
+      </div>
+      <div class="exp-company">University of Bridgeport — Bridgeport, CT</div>
+      <ul class="exp-bullets">
+        <li>Assisted 50+ students across Digital Design II, Microprocessors, VLSI Design, and Computer Architecture.</li>
+        <li>Guided students through low-level programming, hardware concepts, and system design fundamentals.</li>
+        <li>Supported lab sessions with hands-on debugging and structured problem-solving.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div class="exp-title">Lead Engineer — Xerox Multi-Function Printers</div>
+        <div class="exp-date">Sep 2022 – Feb 2024</div>
+      </div>
+      <div class="exp-company">HCL Technologies Ltd — Chennai, India</div>
+      <ul class="exp-bullets">
+        <li>Developed C++11/14 modules for embedded printer control systems on Linux, improving execution efficiency by 15%.</li>
+        <li>Optimized memory usage and multi-threaded components to enhance system responsiveness and reliability.</li>
+        <li>Refactored legacy architecture, reducing development time by 20% and increasing customer satisfaction by 25%.</li>
+        <li>Performed system-level debugging using GDB, logs, and Linux tools to ensure stable production releases.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div class="exp-title">Engineer — Cyber Access Control Systems</div>
+        <div class="exp-date">Apr 2021 – Sep 2022</div>
+      </div>
+      <div class="exp-company">L&T Technology Services (LTTS) — Bangalore, India</div>
+      <ul class="exp-bullets">
+        <li>Designed and optimized C++ modules for enterprise access control, reducing response latency by 18%.</li>
+        <li>Improved STL usage, memory handling, and algorithmic efficiency for high-volume data operations.</li>
+        <li>Collaborated in Agile teams using Visual Studio, Bitbucket, and SQL Server.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div class="exp-title">Engineer — NB-IoT / LTE Telecom Stack</div>
+        <div class="exp-date">Apr 2018 – Apr 2021</div>
+      </div>
+      <div class="exp-company">L&T Technology Services (LTTS) — Bangalore, India</div>
+      <ul class="exp-bullets">
+        <li>Debugged and validated telecom UE stack components on Linux for reliable real-time data transfer.</li>
+        <li>Resolved concurrency issues, memory leaks, and protocol failures — reducing critical bugs by 20%.</li>
+        <li>Automated regression test suites in C, improving test coverage and efficiency by 25%.</li>
+        <li>Executed 3GPP test cases and streamlined processes using Elvior, Amarisoft, and SVN, cutting bug detection time by 30%.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CERTIFICATIONS -->
+<section id="certs">
+  <div class="section-tag">Credentials</div>
+  <h2 class="reveal">Certifications</h2>
+  <div class="cert-grid reveal">
+    <div class="cert-card">
+      <span class="cert-icon">✦</span>
+      <div>
+        <div class="cert-name">C++ Certified Associate Programmer (CPA)</div>
+        <div class="cert-issuer">C++ Institute</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <span class="cert-icon">✦</span>
+      <div>
+        <div class="cert-name">C++ Programming: Advanced Topics</div>
+        <div class="cert-issuer">LinkedIn Learning</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <span class="cert-icon">✦</span>
+      <div>
+        <div class="cert-name">Linux for Developers</div>
+        <div class="cert-issuer">Linux Foundation</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <span class="cert-icon">✦</span>
+      <div>
+        <div class="cert-name">Embedded Systems Essentials</div>
+        <div class="cert-issuer">Coursera</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <span class="cert-icon">✦</span>
+      <div>
+        <div class="cert-name">Software Debugging Techniques</div>
+        <div class="cert-issuer">LinkedIn Learning</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <span class="cert-icon">✦</span>
+      <div>
+        <div class="cert-name">Agile Foundations</div>
+        <div class="cert-issuer">LinkedIn Learning</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-left reveal">
+      <div class="section-tag">Let's connect</div>
+      <h2>Get in <em style="font-style:italic;font-family:var(--serif)">touch</em></h2>
+      <p style="font-size:13px;color:var(--ink2);line-height:1.8;">Open to C/C++ engineering roles, embedded systems positions, and systems programming opportunities. M.S. Computer Engineering, based in CA.</p>
+      <div class="contact-links">
+        <a href="mailto:gayatri0362@gmail.com" class="contact-link">
+          <span class="contact-link-icon">✉</span>
+          <span><div>gayatri0362@gmail.com</div><div class="contact-link-label">Email</div></span>
+        </a>
+        <a href="https://linkedin.com/in/gayatri-jaladi" class="contact-link">
+          <span class="contact-link-icon">in</span>
+          <span><div>linkedin.com/in/gayatri-jaladi</div><div class="contact-link-label">LinkedIn</div></span>
+        </a>
+        <a href="tel:+12038879880" class="contact-link">
+          <span class="contact-link-icon">☏</span>
+          <span><div>+1 203-887-9880</div><div class="contact-link-label">Phone</div></span>
+        </a>
+      </div>
+    </div>
+    <div class="contact-right reveal">
+      <div class="form-field">
+        <label>Your name</label>
+        <input type="text" placeholder="Ada Lovelace">
+      </div>
+      <div class="form-field">
+        <label>Email</label>
+        <input type="email" placeholder="ada@example.com">
+      </div>
+      <div class="form-field">
+        <label>Message</label>
+        <textarea placeholder="Tell me about the role or project…"></textarea>
+      </div>
+      <button class="form-submit">Send message →</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Gayatri Siva Rajeswari Jaladi</p>
+  <p style="font-family:var(--mono);font-size:10px;letter-spacing:0.1em;color:var(--ink3);">0x47 · C++ · Linux · NB-IoT</p>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
